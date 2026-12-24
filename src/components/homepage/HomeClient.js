@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import PhysicsWrapper from '@/components/homepage/PhysicsWrapper';
 import ProjectListingPage from '@/components/homepage/ProjectListingPage';
+import MobileScrollingCarousel from '@/components/homepage/MobileScrollingCarousel';
 
 export default function HomeClient({ allProjects, displayedProjects }) {
   const [isBigScreen, setIsBigScreen] = useState(null);
@@ -21,7 +22,8 @@ export default function HomeClient({ allProjects, displayedProjects }) {
     <div className='container'>
       {isBigScreen
         ? <PhysicsWrapper projectData={displayedProjects} />
-        : <ProjectListingPage projectData={allProjects} />}
+        // : <ProjectListingPage projectData={allProjects} />}
+        : <MobileScrollingCarousel projectData={allProjects} />}
     </div>
   );
 }
