@@ -11,8 +11,17 @@
 }
 
 .intro {
+  max-width: 560px;
   margin: 0 0 24px;
   line-height: 24px;
+}
+
+.intro p {
+  margin: 0;
+}
+
+.intro p + p {
+  margin-top: 12px;
 }
 
 .words {

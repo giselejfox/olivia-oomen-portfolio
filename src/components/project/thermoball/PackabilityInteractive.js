@@ -25,9 +25,13 @@ export default function PackabilityInteractive() {
   return (
     <section className={`page-container ${styles.section}`} aria-labelledby="packability-title">
       <h3 id="packability-title" className={styles.title}>MODES OF PACKABILITY</h3>
-      <p className={styles.intro}>
-        Tap a word to see products that pack that way. Tap a product to see it packed down.
-      </p>
+      <div className={styles.intro}>
+        <p>
+          I took inspiration from a range of products, including outdoor gear, to explore different
+          modes of packability.
+        </p>
+        <p>Tap a word or a product to see how it packs.</p>
+      </div>
 
       <div className={styles.words}>
         {groups.map(({ words }, index) => (
