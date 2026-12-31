@@ -5,7 +5,6 @@ import { draftMode } from "next/headers";
 import { unstable_noStore as noStore } from "next/cache";
 
 import AboutImage from "@/components/about/AboutImage";
-import { aboutDraft } from "@/data/aboutDraft";
 
 import { fetchEntries } from "@/lib/contentful";
 
@@ -40,14 +39,7 @@ export default async function AboutPage() {
     const aboutEntries = await fetchEntries("aboutPage", preview);
     const aboutPage = aboutEntries?.[0];
 
-    const { instagramUrl, email, linkedInUrl } = aboutPage.fields;
-
-    // Until the new image fields exist in Contentful, show the draft content
-    const laptopImage = toImage(aboutPage.fields.laptopImage);
-    const phoneImage = toImage(aboutPage.fields.phoneImage);
-    const { introHeading, textBox, imageIntro, ...images } = laptopImage || phoneImage
-        ? { ...aboutPage.fields, laptopImage, phoneImage }
-        : aboutDraft;
+    const { introHeading, textBox, instagramUrl, email, linkedInUrl, imageIntro, laptopImage, phoneImage } = aboutPage.fields;
 
     // A blank line in the text box starts a new paragraph
     const paragraphs = (textBox || "").split(/\n\s*\n/).filter(Boolean);
@@ -67,7 +59,7 @@ export default async function AboutPage() {
                 </div>
             </section>
             {imageIntro && <p className="about-section about-image-intro">{imageIntro}</p>}
-            <AboutImage laptop={images.laptopImage} phone={images.phoneImage} />
+            <AboutImage laptop={toImage(laptopImage)} phone={toImage(phoneImage)} />
         </main>
     )
 }
