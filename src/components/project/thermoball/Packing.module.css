@@ -1,0 +1,224 @@
+.section {
+  padding-block: clamp(32px, 4.7vw, 68px);
+  color: #111111;
+  line-height: 24px;
+}
+
+/* Phones: text, then the pack, then the details */
+.layout {
+  display: grid;
+  gap: 24px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section p {
+  max-width: 440px;
+  margin: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+}
+
+.shoeButton {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: 700;
+}
+
+.figure {
+  position: relative;
+  justify-self: center;
+  width: clamp(240px, 39vw, 560px);
+  aspect-ratio: 755 / 1060;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cover {
+  fill: #ffffff;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.zone {
+  fill: transparent;
+  cursor: pointer;
+}
+
+.shoes {
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.shoe {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.2s;
+}
+
+.spot {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.spot span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.shoeSpot {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: translate(-50%, -50%);
+}
+
+.shoeSpotOutside {
+  left: 98.54%;
+  top: 69.43%;
+  width: max(44px, 13%);
+  height: 16%;
+}
+
+.shoeSpotBottom {
+  left: 70.2%;
+  top: 81.89%;
+  width: max(44px, 25%);
+  height: max(40px, 9%);
+}
+
+.panel {
+  /* Tall enough for every zone, so the page stays still */
+  min-height: 332px;
+}
+
+.zoneName {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.zoneName span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.gear {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  max-width: 440px;
+  margin-top: 20px;
+}
+
+.gear img {
+  display: block;
+  height: auto;
+}
+
+@media (max-width: 767.98px) {
+  .figure {
+    width: min(100%, 440px);
+  }
+}
+
+/* Tablets and laptops: text and details on the left, the pack on the right.
+   The fixed minimum height stops the page from jumping when details open. */
+@media (min-width: 768px) {
+  .layout {
+    /* The pack keeps its size, plus room for the shoe that hangs off its side */
+    grid-template-columns: minmax(0, 440px) minmax(calc(clamp(240px, 39vw, 560px) + 24px), 1fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    gap: 0 clamp(32px, 5.5vw, 80px);
+    min-height: 680px;
+  }
+
+  .text {
+    grid-area: 2 / 1;
+  }
+
+  .panel {
+    grid-area: 3 / 1;
+    height: 0;
+    min-height: 0;
+    overflow: hidden;
+    transition: height 0.35s ease;
+  }
+
+  .panelOpen {
+    height: 440px;
+    padding-top: 28px;
+  }
+
+  .figure {
+    grid-area: 1 / 2 / 5 / 3;
+    align-self: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section * {
+    transition: none !important;
+  }
+}
+
+/* Small tablets: the text wraps onto more lines, so reserve more height */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .layout {
+    min-height: 748px;
+  }
+}

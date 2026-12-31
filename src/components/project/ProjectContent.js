@@ -6,6 +6,15 @@ import TwoColumnImageLayout from '../content-blocks/TwoColumnImageLayout';
 import SectionHeading from '../content-blocks/SectionHeading';
 import Video from '../content-blocks/Video';
 import CustomCropImage from '../content-blocks/CustomCropImage';
+import PackingInteractive from './thermoball/PackingInteractive';
+import PackabilityInteractive from './thermoball/PackabilityInteractive';
+
+// Interactive graphics shown in place of a static Contentful image, by block ID.
+// The image stays in Contentful, so removing a line here brings it back.
+const interactiveBlocks = {
+  '3trFY73v7eBu6giEYSvv6P': PackingInteractive, // Thermoball "Packing Diagram"
+  '4iyRkBHAJLN7scBwXXVpVh': PackabilityInteractive, // Thermoball "Modes of packability"
+};
 
 const extractImageFields = (imageField) => {
   return {
@@ -27,6 +36,9 @@ export default function ProjectContent({ contentBlocks }) {
 
         // console.log(fields)
 
+        const Interactive = interactiveBlocks[block.sys.id];
+        if (Interactive) return <Interactive key={block.sys.id} />;
+
         switch (type) {
           case 'projectHeading':
             return <SectionHeading key={block.sys.id} heading={fields.projectHeading} />;
@@ -39,6 +51,7 @@ export default function ProjectContent({ contentBlocks }) {
             const imageFields = extractImageFields(fields.media);
             return (
               <CustomCropImage
+                key={block.sys.id}
                 imageURL={imageFields.imageURL}
                 altText={imageFields.altText}
                 imageHeight={imageFields.imageHeight}
