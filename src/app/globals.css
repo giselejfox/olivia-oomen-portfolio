@@ -231,7 +231,8 @@ canvas {
 
 .about-section {
   margin: 0;
-  padding: 0 clamp(12px, calc(11.43vw - 32.6px), 132px);
+  /* 36px lines the text up with the name in the navbar on phones */
+  padding: 0 clamp(36px, calc(11.43vw - 32.6px), 132px);
 }
 
 .about-page .about-section:first-child {
