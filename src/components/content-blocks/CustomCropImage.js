@@ -24,7 +24,7 @@ export default function CustomCropImage({
     }
 
     const sizeMap = {
-      landscape_3_2: { w: 3000, h: 2000 },
+      landscape_3_2: { w: 3840, h: 2560 },
       portrait_4_5: { w: 2400, h: 3000 }
     };
 

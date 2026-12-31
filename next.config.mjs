@@ -8,7 +8,8 @@ const nextConfig = {
       },
     ],
     qualities: [75, 85, 90],    
-    deviceSizes: [640, 828, 1200, 1920],
+    // 2560 and 3840 keep full-width images sharp on Retina and ultrawide screens
+    deviceSizes: [640, 828, 1200, 1920, 2560, 3840],
     imageSizes: [64, 128, 256],
     minimumCacheTTL: 2678400, // 31 days, mainly saves writes and transformations
   },
