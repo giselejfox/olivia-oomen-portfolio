@@ -6,6 +6,10 @@
 - Show Olivia desktop and phone widths before calling a layout done.
 - Never publish to the live site until Olivia says "push it live".
 
+## Layout conventions
+
+- Wrap page content in the `page-container` class, not Bootstrap's `container`, so text lines up with the name in the navbar on phones. The margin is `--page-margin` in `src/app/globals.css`.
+
 ## How publishing works
 
 - The live site is https://www.oliviaoomen.com, hosted on Vercel.

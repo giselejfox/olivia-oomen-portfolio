@@ -12,7 +12,21 @@ code {
 
 :root {
   --navbar-height: 136px;
+  /* Space between the screen edge and the text, shared by the navbar and every page */
+  --page-margin: 36px;
   --white: #ffffff;
+}
+
+.site-navbar {
+  /* container-fluid adds the other 12px */
+  padding-inline: calc(var(--page-margin) - 12px);
+}
+
+/* Use this instead of Bootstrap's "container" for page content. It keeps the
+   shared margin on small screens and centers content up to 1296px wide on large ones. */
+.page-container {
+  width: 100%;
+  padding-inline: max(var(--page-margin), calc(50% - 648px));
 }
 
 .no-underline-link {
@@ -231,9 +245,8 @@ canvas {
 
 .about-section {
   margin: 0;
-  /* Phones: 36px lines the text up with the name in the navbar.
-     Laptops: an 800px column centered on the page */
-  padding: 0 max(clamp(36px, calc(11.43vw - 32.6px), 132px), calc(50% - 400px));
+  /* Phones: the shared page margin. Laptops: an 800px column centered on the page */
+  padding: 0 max(clamp(var(--page-margin), calc(11.43vw - 32.6px), 132px), calc(50% - 400px));
 }
 
 .about-page .about-section:first-child {

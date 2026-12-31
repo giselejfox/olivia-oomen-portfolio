@@ -30,5 +30,5 @@ export default async function WorkListingPage() {
             imageHeight: workPage.fields.iconPicture.fields.image.fields.file.details.image.height,
         }));
 
-    return (<div className='container'><ProjectListingPage projectData={workData} /></div>)
+    return (<div className='page-container'><ProjectListingPage projectData={workData} /></div>)
 }

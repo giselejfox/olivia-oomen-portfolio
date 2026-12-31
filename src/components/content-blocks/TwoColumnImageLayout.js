@@ -25,13 +25,15 @@ export default function TwoColumnImageLayout({ imageData, proportions }) {
                     imageWidth={image.imageWidth}
                     customRatio={image.customRatio}
                     focalPoint={image.focalPoint}
+                    // The columns share at most 1320px, split into 12
+                    sizes={`(min-width: 992px) ${proportion * 110}px, 100vw`}
                 />
             </div>
         );
     });
 
     return (
-        <div className="container">
+        <div className="page-container">
             <div className="row mb-2">
                 {imageElements}
             </div>
