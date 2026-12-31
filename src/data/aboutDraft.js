@@ -6,10 +6,10 @@ const alt =
 
 export const aboutDraft = {
   introHeading: "HI, I'M OLIVIA",
-  textBox: `I'm an industrial designer in Seattle, curious about everything from technology 30 years out to the small, humble details that make something work today. In any given week I might be sketching a shoe, sewing a bag, 3D printing a prototype, or writing a song. I thrive on ambiguous questions with no clear answer, and I usually have a few going at once.
+  textBox: `I'm an industrial designer in Seattle, curious about everything from technology 30 years out to the small, humble details that make something work today. I thrive on ambiguous questions: What will circularity look like a generation from now? Why are people drawn to souvenirs? What makes a click satisfying?
 
-I know objects can enable positive change for people, and I'm interested in not only products but the systems that form their context. When so much feels ephemeral, I want to design for longevity. I believe emotional resonance is as essential to a design's durability and sustainability as repairability is: we take care of the things that mean something to us.`,
-  imageIntro: "Here are some of the many objects that bring me joy.",
+Objects can enable positive change, and I'm interested in not only products but the systems that form their context. When so much today feels ephemeral, I want to design for longevity. I believe emotional resonance is as essential to a design's durability and sustainability as repairability is: we take care of the things that mean something to us.`,
+  imageIntro: "Here are some of the many objects I care about!",
   laptopImage: { src: "/img/about/about-laptop.webp", width: 2880, height: 1920, alt },
   phoneImage: { src: "/img/about/about-phone.webp", width: 1440, height: 2560, alt },
 };
