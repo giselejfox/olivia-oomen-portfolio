@@ -6,7 +6,7 @@ const alt =
 
 export const aboutDraft = {
   introHeading: "HI, I'M OLIVIA",
-  textBox: `I'm an industrial designer in Seattle, curious about everything from technology 30 years out to the small, humble details that make something work today. I thrive on ambiguous questions: What will circularity look like a generation from now? Why are people drawn to souvenirs? What makes a click satisfying?
+  textBox: `I'm an industrial designer in Seattle, curious about everything from technology 30 years out to the small, overlooked details that make something work today. I thrive on ambiguous questions: What will circularity look like a generation from now? Why are people drawn to souvenirs? What makes a click satisfying?
 
 Objects can enable positive change, and I'm interested in not only products but the systems that form their context. When so much today feels ephemeral, I want to design for longevity. I believe emotional resonance is as essential to a design's durability and sustainability as repairability is: we take care of the things that mean something to us.`,
   imageIntro: "Here are some of the many objects I care about!",
