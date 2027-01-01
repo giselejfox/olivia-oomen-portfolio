@@ -1,3 +1,5 @@
+import styles from './ProjectHeading.module.css';
+
 export default function ProjectHeading(props) {
 
     const title = props.title
@@ -9,11 +11,11 @@ export default function ProjectHeading(props) {
     return (
         <div className="page-container py-5">
             <h1 className="mb-4">{title}</h1>
-            <div className="d-flex flex-column flex-md-row flex-wrap justify-content-between fw-bold">
-                <div className="pb-3 pb-lg-0 col-12 col-md-8 pe-md-5">{description}</div>
-                <div className="px-0 pb-3 pb-lg-0 pe-md-4 col-12 col-md-2">{collaborators}</div>
-                <div className="px-0 pb-3 pb-lg-0 pe-md-4 col-12 col-md-1">{duration}</div>
-                <div className="px-0 pb-3 pb-lg-0 col-12 col-md-1">{date}</div>
+            <div className={styles.details}>
+                <div className={styles.description}>{description}</div>
+                <div>{collaborators}</div>
+                <div className={styles.oneLine}>{duration}</div>
+                <div className={styles.oneLine}>{date}</div>
             </div>
         </div>
     )

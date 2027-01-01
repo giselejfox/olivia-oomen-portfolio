@@ -11,6 +11,9 @@ import ProjectContent from '@/components/project/ProjectContent';
 import ProjectHeading from '@/components/project/ProjectHeading';
 import Navbar from "@/components/global/NavBar";
 
+// Keeps a person's name on one line: no line breaks at its spaces or hyphens
+const keepTogether = (name) => name.trim().replaceAll(" ", "\u00a0").replaceAll("-", "-\u2060");
+
 // --- Page ---
 export default async function ProjectPage({ params }) {
   const { slug } = await params;
@@ -33,7 +36,7 @@ export default async function ProjectPage({ params }) {
   const title = fields.externalTitle || "Project Title";
   const description = fields.shortDescription || "Project Description";
   const collaborators = fields.collaborators
-    ? "COLLABORATORS: " + fields.collaborators
+    ? "COLLABORATORS: " + [fields.collaborators].flat().map(keepTogether).join(", ")
     : "INDIVIDUAL PROJECT";
   const duration = fields.duration?.toUpperCase() || "Duration";
   const date = fields.date?.toUpperCase() || "Date";

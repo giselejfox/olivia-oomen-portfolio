@@ -1,0 +1,45 @@
+/* The row under the project title: description, collaborators, duration, date.
+   Duration and date never wrap; the description takes the space that is left. */
+
+/* Phones: everything stacked */
+.details {
+  display: grid;
+  gap: 16px;
+  padding-bottom: 16px;
+  font-weight: 700;
+}
+
+/* Avoids leaving a single word on the last line */
+.description {
+  text-wrap: pretty;
+}
+
+/* Tablets: the description on its own row, the rest below it */
+@media (min-width: 768px) {
+  .details {
+    /* The empty last column lets the description wrap instead of widening the others */
+    grid-template-columns: fit-content(200px) max-content max-content minmax(0, 1fr);
+    column-gap: 32px;
+  }
+
+  .description {
+    grid-column: 1 / -1;
+  }
+
+  .oneLine {
+    white-space: nowrap;
+  }
+}
+
+/* Laptops: one row */
+@media (min-width: 992px) {
+  .details {
+    grid-template-columns: minmax(0, 1fr) fit-content(200px) max-content max-content;
+    padding-bottom: 0;
+  }
+
+  .description {
+    grid-column: auto;
+    padding-right: 16px;
+  }
+}
