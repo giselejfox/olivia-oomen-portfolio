@@ -1,6 +1,6 @@
 import CustomCropImage from "./CustomCropImage"
 
-export default function TwoColumnImageLayout({ imageData, proportions }) {
+export default function TwoColumnImageLayout({ imageData, proportions, stackedGap }) {
 
     const imageElements = imageData.map((image, index) => {
 
@@ -34,7 +34,7 @@ export default function TwoColumnImageLayout({ imageData, proportions }) {
 
     return (
         <div className="page-container">
-            <div className="row mb-2">
+            <div className={`row mb-2 ${stackedGap ? 'gy-2 gy-lg-0' : ''}`}>
                 {imageElements}
             </div>
         </div>

@@ -1,0 +1,56 @@
+.lineArt {
+  display: grid;
+  gap: 16px;
+  padding-bottom: 32px;
+}
+
+.lineArt img,
+.shoe {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.label {
+  margin: 24px 0 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.label:first-child {
+  margin-top: 0;
+}
+
+.views {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Keeps the back view at the same scale as the views beside it */
+.views .back {
+  width: 50%;
+  justify-self: center;
+}
+
+.materials {
+  display: grid;
+  gap: 16px;
+  margin: 0 0 24px;
+  list-style: none;
+  line-height: 24px;
+}
+
+.materials li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.materials img {
+  flex: none;
+  width: 64px;
+  height: 64px;
+}

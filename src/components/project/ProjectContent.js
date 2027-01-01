@@ -13,6 +13,7 @@ import { IdeationSketches, VizcomGrid, ConceptOne, ConceptTwo } from './thermoba
 import MoodBoard from './thermoball/MoodBoard';
 import PackingInteractive from './thermoball/PackingInteractive';
 import PackabilityInteractive from './thermoball/PackabilityInteractive';
+import { LineArtPhone, MaterialsPhone } from './thermoball/Solution';
 
 // Custom graphics shown in place of a static Contentful image, by block ID.
 // The image stays in Contentful, so removing a line here brings it back.
@@ -27,6 +28,17 @@ const customBlocks = {
   'PNsGAj7fkZFDOu2bJWx6X': ConceptTwo, // Thermoball "Ideation concept 2"
 };
 
+// Phone versions of full-width images whose labels are too small to read, by block ID
+const phoneVersions = {
+  '5bVIhMvz26ec39rYV2vE5I': LineArtPhone, // Thermoball "Illustrator line art"
+  'WQ1zVIJok7yX8lrICp9o3': MaterialsPhone, // Thermoball "Material call outs"
+};
+
+// Side-by-side photos that need a gap once they stack on small screens, by block ID
+const photosWithStackedGap = new Set([
+  '4OvG1dWgqURyAPd5waCms7', // Thermoball packing photos
+]);
+
 // Custom graphics added just after a full-width image, by the image's block ID
 const addedAfterImage = {
   '6HLYFXA9kyGSzQe914u5Uy': CampWalk, // Thermoball "Puffer bootie in tent"
@@ -37,6 +49,25 @@ const textWithSpaceAbove = new Set([
   '2TdBfOT7h9NWdAPeirHk30', // Thermoball "Final solution"
   '5QJVoq3LDL2airAwpcHUis', // Thermoball "Materials"
 ]);
+
+const isBold = (node) => node.marks?.some((mark) => mark.type === 'bold');
+
+// Paragraphs are regular weight, even if Contentful has the whole paragraph set to
+// bold. Bold phrases inside a paragraph stay bold.
+const withoutFullyBoldParagraphs = (richText) => ({
+  ...richText,
+  content: richText.content.map((paragraph) => {
+    const words = paragraph.content.filter((node) => node.value?.trim());
+    const fullyBold = paragraph.nodeType === 'paragraph' && words.length > 0 && words.every(isBold);
+    if (!fullyBold) return paragraph;
+    return {
+      ...paragraph,
+      content: paragraph.content.map((node) =>
+        node.marks ? { ...node, marks: node.marks.filter((mark) => mark.type !== 'bold') } : node
+      ),
+    };
+  }),
+});
 
 const extractImageFields = (imageField) => {
   return {
@@ -66,7 +97,7 @@ export default function ProjectContent({ contentBlocks }) {
             return <SectionHeading key={block.sys.id} heading={fields.projectHeading} />;
 
           case 'projectText':
-            const richText = documentToReactComponents(fields.projectText)
+            const richText = documentToReactComponents(withoutFullyBoldParagraphs(fields.projectText))
             return (
               <ProjectText
                 key={block.sys.id}
@@ -78,16 +109,25 @@ export default function ProjectContent({ contentBlocks }) {
           case 'fullWidthImage':
             const imageFields = extractImageFields(fields.media);
             const AddedAfter = addedAfterImage[block.sys.id];
+            const PhoneVersion = phoneVersions[block.sys.id];
+            const image = (
+              <CustomCropImage
+                imageURL={imageFields.imageURL}
+                altText={imageFields.altText}
+                imageHeight={imageFields.imageHeight}
+                imageWidth={imageFields.imageWidth}
+                customRatio={imageFields.customRatio}
+                focalPoint={imageFields.focalPoint}
+              />
+            );
             return (
               <Fragment key={block.sys.id}>
-                <CustomCropImage
-                  imageURL={imageFields.imageURL}
-                  altText={imageFields.altText}
-                  imageHeight={imageFields.imageHeight}
-                  imageWidth={imageFields.imageWidth}
-                  customRatio={imageFields.customRatio}
-                  focalPoint={imageFields.focalPoint}
-                />
+                {PhoneVersion ? (
+                  <>
+                    <div className="d-none d-md-block">{image}</div>
+                    <div className="d-md-none"><PhoneVersion /></div>
+                  </>
+                ) : image}
                 {AddedAfter && <AddedAfter />}
               </Fragment>
             );
@@ -101,7 +141,14 @@ export default function ProjectContent({ contentBlocks }) {
               leftImageProportion: fields.leftImageProportion || 6,
               rightImageProportion: fields.rightImageProportion || 6
             }
-            return <TwoColumnImageLayout key={block.sys.id} imageData={imageData} proportions={proportions} />;
+            return (
+              <TwoColumnImageLayout
+                key={block.sys.id}
+                imageData={imageData}
+                proportions={proportions}
+                stackedGap={photosWithStackedGap.has(block.sys.id)}
+              />
+            );
 
           case 'spacer':
             const height = fields.height || 5; // default to 5 if height is not specified
