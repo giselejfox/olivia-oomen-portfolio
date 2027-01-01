@@ -1,0 +1,27 @@
+.board {
+  position: relative;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The gradient bar, drawn over the one in the image files, which has visible stripes.
+   Top and height are the bar's pixel rows divided by the image height. */
+.gradient {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(680 / 1504 * 100%);
+  height: calc(89 / 1504 * 100%);
+  background: linear-gradient(to right, rgb(244 164 29) 13.1%, #fff 51.1%, #000 86%);
+}
+
+@media (max-width: 767.98px) {
+  .gradient {
+    top: calc(1068 / 2406 * 100%);
+    height: calc(85 / 2406 * 100%);
+  }
+}

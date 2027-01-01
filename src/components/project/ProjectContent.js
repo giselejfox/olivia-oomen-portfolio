@@ -7,6 +7,7 @@ import SectionHeading from '../content-blocks/SectionHeading';
 import Video from '../content-blocks/Video';
 import CustomCropImage from '../content-blocks/CustomCropImage';
 import EnchantmentsTrail from './thermoball/EnchantmentsTrail';
+import MoodBoard from './thermoball/MoodBoard';
 import PackingInteractive from './thermoball/PackingInteractive';
 import PackabilityInteractive from './thermoball/PackabilityInteractive';
 
@@ -16,6 +17,7 @@ const customBlocks = {
   '7HqUnuvWTBW2HSLGiR751H': EnchantmentsTrail, // Thermoball "Hiking trail diagram"
   '3trFY73v7eBu6giEYSvv6P': PackingInteractive, // Thermoball "Packing Diagram"
   '4iyRkBHAJLN7scBwXXVpVh': PackabilityInteractive, // Thermoball "Modes of packability"
+  '1sNYkCL7OKRNZ5NCSUmy59': MoodBoard, // Thermoball "Color and material photo"
 };
 
 const extractImageFields = (imageField) => {
