@@ -11,5 +11,6 @@
   .trail {
     aspect-ratio: 720 / 1266;
     background-image: var(--still-vertical);
+    margin-bottom: 32px;
   }
 }

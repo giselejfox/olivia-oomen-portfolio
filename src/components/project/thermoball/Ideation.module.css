@@ -1,0 +1,144 @@
+.block {
+  display: block;
+  --gap: 12px;
+  /* Matches the space the page leaves below its text blocks */
+  margin-bottom: 64px;
+}
+
+.block img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.heading {
+  margin-bottom: 24px;
+}
+
+.title {
+  margin: 0 0 4px;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+}
+
+.line {
+  margin: 0;
+  line-height: 24px;
+}
+
+.block .phoneSketches {
+  display: none;
+}
+
+/* Concept 1: eight small views, two medium photos, one large photo */
+.conceptOne {
+  display: grid;
+  grid-template-columns: 4472fr 3184fr 5028fr;
+  grid-template-rows: 1fr 1fr;
+  gap: var(--gap);
+  aspect-ratio: 13028 / 5432;
+}
+
+.conceptOne img {
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.viewsOne {
+  grid-area: 1 / 1 / 3 / 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(4, 1fr);
+  gap: var(--gap);
+  min-height: 0;
+}
+
+.fold {
+  grid-area: 1 / 2;
+}
+
+.pocket {
+  grid-area: 2 / 2;
+}
+
+.glow {
+  grid-area: 1 / 3 / 3 / 4;
+}
+
+/* Concept 2: ten small views, then a row of photos */
+.viewsTwo {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--gap);
+}
+
+.scenes {
+  display: grid;
+  grid-template-columns: 3652fr 2864fr 3644fr 3636fr;
+  gap: var(--gap);
+  margin-top: var(--gap);
+}
+
+.scenes img {
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 767.98px) {
+  .block {
+    --gap: 8px;
+  }
+
+  .block .laptopOnly {
+    display: none;
+  }
+
+  .block .phoneSketches {
+    display: grid;
+    gap: 24px;
+  }
+
+  .conceptOne {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: none;
+    aspect-ratio: auto;
+  }
+
+  .conceptOne img {
+    height: auto;
+  }
+
+  .glow,
+  .viewsOne {
+    grid-area: auto / 1 / auto / 3;
+  }
+
+  .fold,
+  .pocket {
+    grid-area: auto;
+  }
+
+  .viewsOne {
+    grid-template-rows: none;
+  }
+
+  .viewsTwo {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .scenes {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Walking and tent photos run full width; the two packing photos sit side by side */
+  .scenes img:nth-child(1) {
+    grid-column: 1 / 3;
+  }
+
+  .scenes img:nth-child(3) {
+    grid-column: 1 / 3;
+    grid-row: 3;
+  }
+}
