@@ -6,12 +6,14 @@ import TwoColumnImageLayout from '../content-blocks/TwoColumnImageLayout';
 import SectionHeading from '../content-blocks/SectionHeading';
 import Video from '../content-blocks/Video';
 import CustomCropImage from '../content-blocks/CustomCropImage';
+import EnchantmentsTrail from './thermoball/EnchantmentsTrail';
 import PackingInteractive from './thermoball/PackingInteractive';
 import PackabilityInteractive from './thermoball/PackabilityInteractive';
 
-// Interactive graphics shown in place of a static Contentful image, by block ID.
+// Custom graphics shown in place of a static Contentful image, by block ID.
 // The image stays in Contentful, so removing a line here brings it back.
-const interactiveBlocks = {
+const customBlocks = {
+  '7HqUnuvWTBW2HSLGiR751H': EnchantmentsTrail, // Thermoball "Hiking trail diagram"
   '3trFY73v7eBu6giEYSvv6P': PackingInteractive, // Thermoball "Packing Diagram"
   '4iyRkBHAJLN7scBwXXVpVh': PackabilityInteractive, // Thermoball "Modes of packability"
 };
@@ -36,8 +38,8 @@ export default function ProjectContent({ contentBlocks }) {
 
         // console.log(fields)
 
-        const Interactive = interactiveBlocks[block.sys.id];
-        if (Interactive) return <Interactive key={block.sys.id} />;
+        const CustomBlock = customBlocks[block.sys.id];
+        if (CustomBlock) return <CustomBlock key={block.sys.id} />;
 
         switch (type) {
           case 'projectHeading':

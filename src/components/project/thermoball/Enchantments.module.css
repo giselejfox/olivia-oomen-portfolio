@@ -1,0 +1,15 @@
+/* The still shows while the animation loads, and holds its space so the page doesn't jump */
+.trail {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1280 / 554;
+  object-fit: cover;
+  background: var(--still-horizontal) center / cover;
+}
+
+@media (max-width: 767.98px) {
+  .trail {
+    aspect-ratio: 720 / 1266;
+    background-image: var(--still-vertical);
+  }
+}
