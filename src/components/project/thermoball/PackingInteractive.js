@@ -1,11 +1,16 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { figure, shoePath, zones } from './packingData';
 import styles from './Packing.module.css';
 
 const packZones = zones.filter((zone) => zone.points);
+
+// Phones keep space below the pack for the details, so one section is always open there.
+// "Bulky, lightweight" has the most gear, so it fills that space.
+const phoneQuery = '(max-width: 767.98px)';
+const phoneDefault = 'g';
 
 // A white cover over the whole picture with the zone cut out of it
 const coverAround = (points = '') =>
@@ -23,8 +28,19 @@ const CampShoe = ({ transform, large }) => (
 export default function PackingInteractive() {
   const [openId, setOpenId] = useState(null);
   const open = zones.find((zone) => zone.id === openId);
-  const toggle = (id) => setOpenId((current) => (current === id ? null : id));
+  const toggle = (id) => {
+    const closed = window.matchMedia(phoneQuery).matches ? phoneDefault : null;
+    setOpenId((current) => (current === id ? closed : id));
+  };
   const shoesOpen = openId === 'c';
+
+  useEffect(() => {
+    const phone = window.matchMedia(phoneQuery);
+    const reset = () => setOpenId(phone.matches ? phoneDefault : null);
+    reset();
+    phone.addEventListener('change', reset);
+    return () => phone.removeEventListener('change', reset);
+  }, []);
 
   return (
     <section className={`page-container ${styles.section}`} aria-labelledby="packing-title">
