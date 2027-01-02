@@ -1,0 +1,231 @@
+.section {
+  padding-block: 48px;
+}
+
+.title {
+  margin-bottom: 48px;
+}
+
+.section img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Mood board. Phones: a two-column grid of squares, with the widest photos across both columns */
+.mood,
+.moodRow {
+  display: grid;
+  gap: 8px;
+}
+
+.moodRow {
+  grid-template-columns: 1fr 1fr;
+}
+
+.moodRow img {
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.moodRow .materials,
+.moodRow .harness {
+  grid-column: 1 / -1;
+}
+
+.materials img,
+.harness img {
+  aspect-ratio: 2;
+}
+
+.materials,
+.harness {
+  order: -1;
+}
+
+.colors {
+  display: flex;
+  height: 48px;
+}
+
+.colors span {
+  flex: 1;
+}
+
+.section h3 {
+  margin: 0 0 24px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.section figure {
+  margin: 0;
+}
+
+.section figcaption {
+  line-height: 24px;
+  text-wrap: pretty;
+}
+
+/* Sketches and concepts. Phones: the large ones fill the width, and the small ones scroll sideways */
+.smallSketches {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  margin: 32px calc(-1 * var(--page-margin)) 0 0;
+  overflow-x: auto;
+}
+
+.smallSketches > div {
+  flex: none;
+  width: calc(200px * var(--ratio));
+}
+
+.section .concept h3 {
+  margin-bottom: 16px;
+}
+
+.concept + .concept {
+  margin-top: 48px;
+}
+
+.conceptRow {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  margin-right: calc(-1 * var(--page-margin));
+  overflow-x: auto;
+}
+
+.conceptRow > div {
+  flex: none;
+  width: calc(0.75px * var(--width));
+}
+
+/* Photos in a row are the same height. Phones and tablets: each row scrolls sideways */
+.prototypes {
+  display: grid;
+  gap: 40px;
+}
+
+.prototypeRow {
+  --gap: 8px;
+  --height: 240px;
+  display: flex;
+  gap: var(--gap);
+  min-width: 0;
+  margin-right: calc(-1 * var(--page-margin));
+  padding-right: var(--page-margin);
+  overflow-x: auto;
+}
+
+.prototypeRow figure {
+  flex: none;
+  width: calc(var(--ratio) * var(--height) + var(--gaps) * var(--gap));
+}
+
+.prototypeRow figure > div {
+  display: flex;
+  gap: var(--gap);
+}
+
+.prototypeRow img {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+}
+
+.prototypes figcaption {
+  margin-top: 12px;
+  max-width: calc(100vw - 2 * var(--page-margin));
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: 72px;
+  }
+
+  .mood,
+  .moodRow {
+    gap: 16px;
+  }
+
+  /* Widths follow each photo's shape, so photos in a row are the same height */
+  .moodRow {
+    display: flex;
+  }
+
+  .moodRow > div {
+    flex: var(--ratio) 1 0;
+    min-width: 0;
+  }
+
+  .moodRow img {
+    height: auto;
+    aspect-ratio: auto;
+  }
+
+  .materials,
+  .harness {
+    order: 0;
+  }
+
+  .colors {
+    height: 72px;
+  }
+
+  /* The large sketch takes the space of four small ones */
+  .sketches {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    align-items: center;
+  }
+
+  .sketches > div:first-child {
+    grid-area: span 2 / span 2;
+  }
+
+  .smallSketches {
+    display: contents;
+  }
+
+  .smallSketches > div {
+    width: auto;
+  }
+
+  .conceptRow > div {
+    width: calc(1px * var(--width));
+  }
+
+  .prototypeRow {
+    --gap: 16px;
+    --height: 300px;
+  }
+}
+
+/* Laptops: each part fits in one row, margin to margin */
+@media (min-width: 1200px) {
+  .conceptRow {
+    gap: 32px;
+    margin-right: 0;
+  }
+
+  .conceptRow > div {
+    flex: var(--width) 1 0;
+    min-width: 0;
+  }
+
+  .prototypeRow {
+    margin-right: 0;
+    padding-right: 0;
+  }
+
+  .prototypeRow figure {
+    flex: var(--ratio) 1 calc(var(--gaps) * var(--gap));
+    width: auto;
+    min-width: 0;
+  }
+}

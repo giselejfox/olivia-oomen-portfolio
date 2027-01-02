@@ -1,0 +1,185 @@
+/* Shared by the harness research and the competitive audit */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: 48px;
+  container-type: inline-size;
+}
+
+.title {
+  margin-bottom: 48px;
+}
+
+.section p {
+  margin: 0;
+  line-height: 32px;
+  text-wrap: pretty;
+}
+
+.section p + p {
+  margin-top: 16px;
+}
+
+.wordGroups,
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.word {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1.5px solid #111111;
+  border-radius: 22px;
+  background: #ffffff;
+  color: inherit;
+  font-size: 16px;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.otherGroup {
+  border-color: #cccccc;
+  color: #666666;
+}
+
+.on {
+  background: #111111;
+  color: #ffffff;
+}
+
+.word:focus-visible,
+.product:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 3px;
+}
+
+/* Phones and tablets: a row that scrolls sideways, out to the screen edges */
+.row {
+  position: relative;
+  gap: 24px;
+  padding-bottom: 8px;
+  overflow-x: auto;
+}
+
+.product {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  line-height: 24px;
+  text-align: left;
+  transition: opacity 0.25s;
+}
+
+.harnessRow {
+  --unit: 160px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.harnessRow img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.harnessLabel {
+  display: block;
+  min-height: 72px;
+  margin-top: 16px;
+}
+
+.auditRow {
+  --photo: 170px;
+  display: grid;
+  grid-auto-columns: 180px;
+  grid-auto-flow: column;
+  align-items: start;
+}
+
+.packPhoto {
+  display: block;
+  height: var(--photo);
+}
+
+.packPhoto img {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 100%;
+}
+
+.packName,
+.packFact {
+  display: block;
+}
+
+.packName {
+  min-height: 72px;
+  margin-top: 16px;
+}
+
+.packFact {
+  margin-top: 8px;
+}
+
+.packPoint {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.packPoint > span:first-child {
+  flex: none;
+  width: 10px;
+}
+
+/* Laptops: the whole row fits */
+@media (min-width: 1200px) {
+  .section {
+    gap: 36px;
+    padding-block: 72px;
+  }
+
+  .wordGroups {
+    gap: 8px 40px;
+  }
+
+  .word {
+    padding: 0 18px;
+  }
+
+  .row {
+    padding-bottom: 0;
+    overflow: visible;
+  }
+
+  .harnessRow {
+    --unit: var(--laptop-unit);
+    justify-content: space-between;
+    gap: 0;
+    /* Keeps the page still when switching between rows */
+    min-height: calc(11.9cqw + 90px);
+  }
+
+  .auditRow {
+    --photo: 12.5cqw;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .packName {
+    min-height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section * {
+    transition: none !important;
+  }
+}

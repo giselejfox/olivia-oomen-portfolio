@@ -14,6 +14,15 @@ import MoodBoard from './thermoball/MoodBoard';
 import PackingInteractive from './thermoball/PackingInteractive';
 import PackabilityInteractive from './thermoball/PackabilityInteractive';
 import { LineArtPhone, MaterialsPhone } from './thermoball/Solution';
+import { InitialIdeation, OnsightMoodBoard, Prototyping, RefinedConcepts } from './onsight/Boards';
+import CarryModes from './onsight/CarryModes';
+import CompetitiveAudit from './onsight/CompetitiveAudit';
+import GearAndErgonomics from './onsight/GearAndErgonomics';
+import HarnessResearch from './onsight/HarnessResearch';
+import InUse from './onsight/InUse';
+import PackFeatures from './onsight/PackFeatures';
+import PhotographerTimeline from './onsight/PhotographerTimeline';
+import TechPack from './onsight/TechPack';
 
 // Custom graphics shown in place of a static Contentful image, by block ID.
 // The image stays in Contentful, so removing a line here brings it back.
@@ -26,12 +35,49 @@ const customBlocks = {
   '6EuV7E7hjRexRzWavaXFC6': VizcomGrid, // Thermoball "Vizcom"
   '14PFrFbUf89Ufx1hKnTBE9': ConceptOne, // Thermoball "Ideation Concept 1"
   'PNsGAj7fkZFDOu2bJWx6X': ConceptTwo, // Thermoball "Ideation concept 2"
+  // Onsight's research runs in a new order: timeline, gear and ergonomics, harnesses, audit.
+  // So the gear section sits in the old audit image's place, and the audit in the collage's.
+  'jl7uCs7C1uXmSBVMQDLJV': PhotographerTimeline, // Onsight "Onsight Research Timeline"
+  '3OeWteFmpDUaM7aJSNe5Kv': GearAndErgonomics, // Onsight "Onsight Competitive Online Audit"
+  '6fhFH0JxOvDsI2J1U0O7fn': HarnessResearch, // Onsight "Onsight - Harness Research"
+  '5KqDqcY9COd6exVzljuhq2': CompetitiveAudit, // Onsight "Onsight materials and prototypes"
+  '7yAdkXOAyFuxD1oP70eTof': OnsightMoodBoard, // Onsight mood board
+  '1J05uLOKYt89InsmdofPFK': InitialIdeation, // Onsight ideation sketches
+  // These two swap places, so all the sketching comes before the building
+  '3kFXl3gLqKca2puYiLoNSG': RefinedConcepts, // Onsight prototyping photos
+  '262UuVTE1cQHm3ztd2ipIP': Prototyping, // Onsight refined concepts
+  '6XbgkgpJcTvnIWaWfJheXL': TechPack, // Onsight first pair of tech pack sheets
+  'WJguPP3EZjcoIeu1v6YEs': PackFeatures, // Onsight camera bag features collage
+  '59O9EXiGFKUQ3ztmzWiw2Q': CarryModes, // Onsight backpack features collage
+  '3cNEBMtN8PDQGruSwRaxXa': InUse, // Onsight first photo pair at the end of the page
 };
+
+// Headings worded differently from Contentful, by block ID
+const newHeadings = {
+  '5Vv1c6y9unHlAuuEn60Uir': 'Final Prototype', // Onsight "Prototype"
+};
+
+// Contentful blocks left off the page, by block ID
+const hiddenBlocks = new Set([
+  '1D91OElvo8XklIl6kHgmsp', // Onsight "Research" heading, since each research section has its own
+  '2I2p4c5PIvHM7TpapBiFNq', // Onsight "Sketching and Prototyping" heading, since each stage has its own
+  '2ToSu2WTCWKDzL32x7bPAA', // Onsight second pair of tech pack sheets, shown in TechPack
+  // Onsight photo pairs at the end of the page, replaced by the captioned photos in InUse
+  '2gVJ6gXDtzSZcFj16DYzSK',
+  '2CjgRciTnbHK8VCUcXNqnN',
+]);
 
 // Phone versions of full-width images whose labels are too small to read, by block ID
 const phoneVersions = {
   '5bVIhMvz26ec39rYV2vE5I': LineArtPhone, // Thermoball "Illustrator line art"
   'WQ1zVIJok7yX8lrICp9o3': MaterialsPhone, // Thermoball "Material call outs"
+};
+
+// Larger copies of full-width photos, with the same crop as the ones in Contentful, by block ID.
+// To change one of these photos in Contentful, remove its line here too.
+const sharperPhotos = {
+  '1Qf1bTPoUWWEKOFYCCqmIm': '/img/onsight/main-photo.jpg', // Onsight "Onsight main photo"
+  '2NQ8bA5RZdrASuPHI3fRZE': '/img/onsight/prototype/pack-on-rock.jpg', // Onsight "Onsight backpack on rock", with a new camera
 };
 
 // Side-by-side photos that need a gap once they stack on small screens, by block ID
@@ -89,12 +135,14 @@ export default function ProjectContent({ contentBlocks }) {
 
         // console.log(fields)
 
+        if (hiddenBlocks.has(block.sys.id)) return null;
+
         const CustomBlock = customBlocks[block.sys.id];
         if (CustomBlock) return <CustomBlock key={block.sys.id} />;
 
         switch (type) {
           case 'projectHeading':
-            return <SectionHeading key={block.sys.id} heading={fields.projectHeading} />;
+            return <SectionHeading key={block.sys.id} heading={newHeadings[block.sys.id] ?? fields.projectHeading} />;
 
           case 'projectText':
             const richText = documentToReactComponents(withoutFullyBoldParagraphs(fields.projectText))
@@ -107,7 +155,16 @@ export default function ProjectContent({ contentBlocks }) {
             );
 
           case 'fullWidthImage':
-            const imageFields = extractImageFields(fields.media);
+            const sharperPhoto = sharperPhotos[block.sys.id];
+            const imageFields = {
+              ...extractImageFields(fields.media),
+              ...(sharperPhoto && {
+                imageURL: sharperPhoto,
+                imageWidth: 3840,
+                imageHeight: 2560,
+                customRatio: 'original',
+              }),
+            };
             const AddedAfter = addedAfterImage[block.sys.id];
             const PhoneVersion = phoneVersions[block.sys.id];
             const image = (

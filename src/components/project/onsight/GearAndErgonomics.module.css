@@ -1,0 +1,106 @@
+.section {
+  padding-block: 72px 48px;
+}
+
+.title {
+  margin-bottom: 48px;
+  text-wrap: balance;
+}
+
+.section p {
+  margin-bottom: 16px;
+  line-height: 32px;
+  text-wrap: pretty;
+}
+
+.section .lastText {
+  margin-bottom: 48px;
+}
+
+.table {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 8px;
+}
+
+.ergonomics {
+  padding-top: 120px;
+}
+
+/* The photo row has its own page margins */
+.gear .row {
+  width: auto;
+  margin-inline: calc(-1 * var(--page-margin));
+}
+
+/* Phones: a row that scrolls sideways, out to the screen edges */
+.row {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 8px;
+  overflow-x: auto;
+}
+
+.row figure {
+  flex: 0 0 60%;
+  margin: 0;
+}
+
+.wall {
+  gap: 4px;
+}
+
+.wall figure {
+  flex-basis: 46%;
+}
+
+/* A wider gap between the two climbers */
+.wall figure:nth-of-type(4) {
+  margin-left: 16px;
+}
+
+.row img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.row figcaption {
+  margin-top: 12px;
+}
+
+/* Two full rows: the table with two photos, then the other five.
+   The shares follow each photo's shape, so a row is all one height. */
+@media (min-width: 768px) {
+  .gear {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 16px;
+  }
+
+  .gear .row {
+    display: contents;
+  }
+
+  .gear .table {
+    width: calc((100% - 32px) * 0.5418);
+    height: fit-content;
+    margin: 0;
+  }
+
+  .gear figure {
+    flex: none;
+    width: calc((100% - 65px) / 5);
+  }
+
+  .gear figure:nth-of-type(-n + 2) {
+    width: calc((100% - 32px) * 0.229);
+  }
+}
+
+@media (min-width: 801px) {
+  .wall figure {
+    flex: 1 1 0;
+  }
+}

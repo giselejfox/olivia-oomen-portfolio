@@ -1,0 +1,110 @@
+/* Shared by the features, the carry modes and the photos in use */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-block: 48px;
+}
+
+.title {
+  margin-bottom: 48px;
+}
+
+.section h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+.section p {
+  margin: 0;
+  line-height: 32px;
+  text-wrap: pretty;
+}
+
+.section img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.section figure {
+  margin: 0;
+}
+
+.section figcaption {
+  margin-top: 12px;
+  line-height: 24px;
+  text-wrap: pretty;
+}
+
+/* Features */
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 16px;
+}
+
+@media (min-width: 900px) {
+  .features {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 48px 24px;
+  }
+}
+
+/* Carry modes */
+.modes {
+  display: grid;
+  gap: 64px;
+}
+
+.mode {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Photos in use */
+.moments {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 16px;
+}
+
+.momentRow {
+  display: contents;
+}
+
+.momentRow:first-child figure:first-child {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+  .section {
+    gap: 36px;
+    padding-block: 72px;
+  }
+
+  .modes {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .moments {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  /* Widths follow each photo's shape, so photos in a row are the same height */
+  .momentRow {
+    display: flex;
+    gap: 24px;
+  }
+
+  .moments figure {
+    flex: var(--ratio) 1 0;
+    min-width: 0;
+  }
+}
