@@ -7,6 +7,11 @@ import TwoColumnImageLayout from '../content-blocks/TwoColumnImageLayout';
 import SectionHeading from '../content-blocks/SectionHeading';
 import Video from '../content-blocks/Video';
 import CustomCropImage from '../content-blocks/CustomCropImage';
+import BeamDetails from './beam/Details';
+import BeamRenders from './beam/FinalRenders';
+import BeamHowItWorks from './beam/HowItWorks';
+import BeamMoodBoard from './beam/MoodBoard';
+import BeamResearch from './beam/Research';
 import CampWalk from './thermoball/CampWalk';
 import EnchantmentsTrail from './thermoball/EnchantmentsTrail';
 import { IdeationSketches, VizcomGrid, ConceptOne, ConceptTwo } from './thermoball/Ideation';
@@ -50,6 +55,11 @@ const customBlocks = {
   'WJguPP3EZjcoIeu1v6YEs': PackFeatures, // Onsight camera bag features collage
   '59O9EXiGFKUQ3ztmzWiw2Q': CarryModes, // Onsight backpack features collage
   '3cNEBMtN8PDQGruSwRaxXa': InUse, // Onsight first photo pair at the end of the page
+  '5wtvza2GApDZz5oMtpaney': BeamResearch, // Beam "Research text", with the icons and photos around it
+  '5oJ75li4RXuR2Dz6LihLRR': BeamMoodBoard, // Beam "Inspiration Collage"
+  '4Lu3LqN9TVapO8mbKnHDPh': BeamHowItWorks, // Beam "Beam as smart technology"
+  '5MVAneaucHpOFoKsmOICol': BeamDetails, // Beam "Beam Design Callouts"
+  '1LbPkzoeRcja24zEVsttU8': BeamRenders, // Beam first photo pair at the end of the page
 };
 
 // Headings worded differently from Contentful, by block ID
@@ -65,6 +75,17 @@ const hiddenBlocks = new Set([
   // Onsight photo pairs at the end of the page, replaced by the captioned photos in InUse
   '2gVJ6gXDtzSZcFj16DYzSK',
   '2CjgRciTnbHK8VCUcXNqnN',
+  // Beam blocks shown inside the new research, mood board, how it works and render sections
+  '42IvFAhHMCqb3vO3hbvrdg', // icons
+  '4DrbGlXHzHpn8isqhF5FH6', // first pair of research photos
+  '6f0GZjsHP943bgTvMkWzfN', // second pair of research photos
+  '7sN5YMPJMEYfxKPwGX7fed', // "Sustainable, Minimal, Elegant, Convertible"
+  'EdPWMQwF8IpmrZmcJykXL', // dark living room
+  '3SohAz2B3Pai6MivONIcL6', // space under the dark living room
+  '2AsQ2J5tbmQ9TUTmnDNnbV', // full video
+  '6Cq0lFRCoMImluptjSegmW', // "Beam offers users ideas"
+  '3yry0ICDLXYWCIvjzYe8bP', // second photo pair at the end
+  '28Mh4XU7Rum5bKHkFUHJMn', // third photo pair at the end
 ]);
 
 // Phone versions of full-width images whose labels are too small to read, by block ID

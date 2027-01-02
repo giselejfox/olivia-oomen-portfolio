@@ -1,0 +1,256 @@
+.section {
+  padding-block: 72px;
+}
+
+.title {
+  margin-bottom: 48px;
+}
+
+.section p,
+.text p {
+  margin: 0;
+  line-height: 32px;
+  text-wrap: pretty;
+}
+
+/* Rows of photos that share one height. Phones: each row scrolls sideways */
+.row {
+  --gap: 8px;
+  --height: 220px;
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+}
+
+.row figure {
+  flex: none;
+  width: calc(var(--ratio) * var(--height) + var(--gaps) * var(--gap));
+  margin: 0;
+}
+
+.row figure > div {
+  display: flex;
+  gap: var(--gap);
+}
+
+.row figure > div > div {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.row img {
+  object-fit: cover;
+}
+
+.row figcaption {
+  max-width: calc(100vw - 2 * var(--page-margin));
+  margin-top: 12px;
+  line-height: 24px;
+}
+
+/* Research */
+.research {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
+  padding-bottom: 48px;
+}
+
+.painPoints {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 24px;
+  margin: 0;
+  list-style: none;
+  line-height: 24px;
+  text-wrap: balance;
+}
+
+.painPoints svg {
+  display: block;
+  width: 64px;
+  height: 64px;
+  /* The drawings start 8px inside their box */
+  margin: 0 0 16px -8px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Inspiration */
+.mood {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  padding-bottom: 48px;
+}
+
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: 0 0 8px;
+  list-style: none;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+/* How it works */
+.clips {
+  display: grid;
+  gap: 48px;
+  margin-top: 48px;
+}
+
+.clips h3 {
+  margin: 20px 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.clips p {
+  line-height: 24px;
+}
+
+.clip {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1280 / 782;
+  object-fit: cover;
+  /* The still shown while loading, kept just inside the edges so it never peeks out */
+  background: center / calc(100% - 4px) calc(100% - 4px) no-repeat;
+}
+
+/* Design details. Smaller screens: the product, then its callouts as a list */
+.product {
+  display: block;
+  width: 220px;
+  height: auto;
+  margin: 0 auto 32px;
+  /* Fades the render's own background into the page */
+  mask-image: linear-gradient(to right, transparent, #000 17%, #000 84%, transparent), linear-gradient(to bottom, #000 97%, transparent);
+  mask-composite: intersect;
+}
+
+.lines {
+  display: none;
+}
+
+.callouts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 24px;
+}
+
+.callouts li {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.callouts strong {
+  display: block;
+}
+
+.callouts img {
+  flex: none;
+  width: 110px;
+  height: auto;
+}
+
+/* Final renders */
+.wide {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  margin-top: 48px;
+}
+
+@media (min-width: 768px) {
+  .row {
+    --gap: 16px;
+  }
+
+  .row figure {
+    flex: var(--ratio) 1 calc(var(--gaps) * var(--gap));
+    width: auto;
+    min-width: 0;
+  }
+
+  .painPoints {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .clips {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px 16px;
+  }
+}
+
+/* Laptops: callouts sit beside the product, joined to it by lines */
+@media (min-width: 1200px) {
+  .details {
+    position: relative;
+    max-width: 1152px;
+    aspect-ratio: 1800 / 1060;
+    margin-inline: auto;
+  }
+
+  .product {
+    position: absolute;
+    top: 2.83%;
+    left: 38.9%;
+    width: 20.58%;
+    margin: 0;
+  }
+
+  .lines {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    stroke: #555;
+    stroke-width: 2;
+    fill: #555;
+  }
+
+  .callouts {
+    display: block;
+  }
+
+  .callouts li {
+    position: absolute;
+    top: var(--y);
+    width: 25%;
+    transform: translateY(-50%);
+    text-wrap: pretty;
+  }
+
+  .callouts .left {
+    left: 0;
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+    text-align: right;
+  }
+
+  .callouts .right {
+    right: 0;
+    justify-content: flex-start;
+  }
+}
